@@ -1,0 +1,12 @@
+abstract class AppAssets{
+  static const String assetPath = "assets/images/";
+  static const String splash = "${assetPath}splash.png";
+  static const String lightBackground = "${assetPath}main_background.png";
+  static const String icQuran = "${assetPath}ic_quran.png";
+  static const String icAhadeth = "${assetPath}ic_ahadeth.png";
+  static const String icRadio = "${assetPath}ic_radio.png";
+  static const String icSebha = "${assetPath}sebha.png";
+  static const String quranTabLogo = "${assetPath}quran_tab_logo@.png";
+  static const String ahadethTabLogo = "${assetPath}ahadeth_tab_logo.png";
+
+}
