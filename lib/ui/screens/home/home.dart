@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:islami_app/l10n/app_localizations.dart';
+import 'package:islami_app/ui/screens/tabs/settings/settings.dart';
 import '../../utils/app_assets.dart';
 import '../../utils/app_colors.dart';
 import '../../widets/app_scaffold.dart';
@@ -16,12 +18,12 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  int selectedTabIndex =0;
-  List<Widget> tabs = [Quran(),Ahadeth(),Sebha(),AppRadio()];
+  int selectedTabIndex = 3;
+  List<Widget> tabs = [Quran(), Ahadeth(), Sebha(), AppRadio(), Settings()];
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      appBarTitle: "islami",
+      appBarTitle: AppLocalizations.of(context)!.islami,
       body: tabs[selectedTabIndex],
       bottomNavigationBar: Theme(
         data: ThemeData(canvasColor: AppColors.primaryColor),
@@ -32,18 +34,28 @@ class _HomeState extends State<Home> {
             setState(() {});
           },
           currentIndex: selectedTabIndex,
-          selectedIconTheme: IconThemeData(size: 60),
-          unselectedIconTheme: IconThemeData(size: 50),
+          selectedIconTheme: IconThemeData(size: 30),
+          unselectedIconTheme: IconThemeData(size: 25),
           selectedItemColor:AppColors.aceentColor ,
           unselectedItemColor: AppColors.white,
-          selectedFontSize: 24,
-          unselectedFontSize: 20,
+          selectedFontSize: 14,
+          unselectedFontSize: 12,
           showSelectedLabels: true,
-          items:const [
-            BottomNavigationBarItem(icon: ImageIcon(AssetImage(AppAssets.icQuran)),label: "Quran"),
-            BottomNavigationBarItem(icon: ImageIcon(AssetImage(AppAssets.icAhadeth)),label: "Ahadeth"),
-            BottomNavigationBarItem(icon: ImageIcon(AssetImage(AppAssets.icSebha)),label: "Sebha"),
-            BottomNavigationBarItem(icon: ImageIcon(AssetImage(AppAssets.icRadio)),label: "Radio"),
+          items: [
+            BottomNavigationBarItem(
+                icon: ImageIcon(AssetImage(AppAssets.icQuran)),
+                label: AppLocalizations.of(context)!.quran),
+            BottomNavigationBarItem(
+                icon: ImageIcon(AssetImage(AppAssets.icAhadeth)),
+                label: AppLocalizations.of(context)!.ahadeth),
+            BottomNavigationBarItem(
+                icon: ImageIcon(AssetImage(AppAssets.icSebha)),
+                label: AppLocalizations.of(context)!.sebha),
+            BottomNavigationBarItem(
+                icon: ImageIcon(AssetImage(AppAssets.icRadio)),
+                label: AppLocalizations.of(context)!.radio),
+            BottomNavigationBarItem(icon: Icon(Icons.settings),
+                label: AppLocalizations.of(context)!.settings),
           ],
 
 

@@ -8,5 +8,7 @@ abstract class AppAssets{
   static const String icSebha = "${assetPath}sebha.png";
   static const String quranTabLogo = "${assetPath}quran_tab_logo@.png";
   static const String ahadethTabLogo = "${assetPath}ahadeth_tab_logo.png";
-
+  static const String bodySebhaLogo = "${assetPath}body_sebha_logo.png";
+  static const String headSebhaLogo = "${assetPath}head_sebha_logo.png";
+  static const String radioLogo = "${assetPath}radio_image.png";
 }
