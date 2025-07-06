@@ -1,27 +1,39 @@
 import 'package:flutter/material.dart';
-import '../utils/app_assets.dart';
-import '../utils/app_colors.dart';
-import '../utils/app_style.dart';
+import 'package:islami_app/ui/providers/theme_provider.dart';
+import 'package:provider/provider.dart';
 
-class AppScaffold extends StatelessWidget {
+class AppScaffold extends StatefulWidget {
   final Widget? body;
   final String? appBarTitle;
   final Widget? bottomNavigationBar;
   const AppScaffold({super.key,this.body,this.appBarTitle,this.bottomNavigationBar});
 
   @override
+  State<AppScaffold> createState() => _AppScaffoldState();
+}
+
+class _AppScaffoldState extends State<AppScaffold> {
+  late ThemeProvider themeProvider;
+
+  @override
   Widget build(BuildContext context) {
+    themeProvider = Provider.of(context);
     return Container(
       decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(AppAssets.lightBackground))),
+          image: DecorationImage(image: AssetImage(
+              themeProvider.mainBackground
+          ))),
       child: Scaffold(
-          body: body,
+        body: widget.body,
           backgroundColor: Colors.transparent,
           appBar: AppBar(
-            title: Text(appBarTitle??"",style: AppStyle.appBarStyle,),
+            title: Text(widget.appBarTitle ?? "", style: Theme
+                .of(context)
+                .textTheme
+                .bodyLarge,),
             centerTitle: true,
           ),
-          bottomNavigationBar: bottomNavigationBar,
+        bottomNavigationBar: widget.bottomNavigationBar,
 
       ),
     );

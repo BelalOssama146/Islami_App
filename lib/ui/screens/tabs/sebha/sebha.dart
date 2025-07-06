@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:islami_app/ui/utils/app_assets.dart';
-import 'package:islami_app/ui/utils/app_colors.dart';
+import 'package:islami_app/ui/providers/theme_provider.dart';
 import 'package:islami_app/ui/utils/app_style.dart';
+import 'package:provider/provider.dart';
 
 class Sebha extends StatefulWidget {
   const Sebha({super.key});
@@ -11,6 +11,7 @@ class Sebha extends StatefulWidget {
 }
 
 class _SebhaState extends State<Sebha> {
+  late ThemeProvider themeProvider;
   int counter = 0;
   double angle = 0;
   int index = 0;
@@ -22,53 +23,66 @@ class _SebhaState extends State<Sebha> {
   ];
   @override
   Widget build(BuildContext context) {
+    themeProvider = Provider.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            Image.asset(AppAssets.headSebhaLogo),
-            Padding(
-              padding: const EdgeInsets.only(top: 75.0),
-              child:
-              Transform.rotate(angle: angle,
-                  child: GestureDetector(
-                      onTap: () {
-                        onTap();
-                      },
-                      child: Image.asset(AppAssets.bodySebhaLogo))),
-            ),
-          ],
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(top: 27.0),
-          child: Text("عدد التسبيحات ", textAlign: TextAlign.center,
-            style: AppStyle.titlesStyle.copyWith(fontSize: 18),),
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(top: 27.0),
-          child: Center(
-            child: Container(
-                padding: EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30),
-                    color: AppColors.primaryColor),
-                child: Text("$counter")),
+        Expanded(flex: 1,
+          child: Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              Image.asset(themeProvider.mainHeadSebha),
+              Padding(
+                padding: const EdgeInsets.only(top: 75.0),
+                child:
+                Transform.rotate(angle: angle,
+                    child: GestureDetector(
+                        onTap: () {
+                          onTap();
+                        },
+                        child: Image.asset(themeProvider.mainBodySebha))),
+              ),
+            ],
           ),
         ),
 
         Padding(
           padding: const EdgeInsets.only(top: 27.0),
+          child: Text("عدد التسبيحات ",
+              textAlign: TextAlign.center,
+              style: Theme
+                  .of(context)
+                  .textTheme
+                  .bodyLarge),
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(top: 27.0),
+          child: Center(
+            child: Container(
+                padding: EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: themeProvider.counterbackContainer,
+                  borderRadius: BorderRadius.circular(30),),
+              child: Text(("$counter"),
+                  style: Theme
+                      .of(context)
+                      .textTheme
+                      .bodyLarge),
+          ),
+        ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 27.0),
           child: Center(
             child: Container(
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30),
-                    color: AppColors.primaryColor),
-                child: Text("${azkar[index]}")),
+                    color: themeProvider.azkarbackContainer),
+                child: Text(azkar[index],
+                    style: AppStyle.titlesStyle.copyWith(
+                        color: themeProvider.azkartitle))),
           ),
         ),
       ],

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:islami_app/ui/model/hadeth.dart';
+import 'package:islami_app/ui/providers/theme_provider.dart';
 import 'package:islami_app/ui/utils/app_assets.dart';
 import 'package:islami_app/ui/utils/app_colors.dart';
-import 'package:islami_app/ui/utils/app_style.dart';
 import 'package:islami_app/ui/utils/constants.dart';
+import 'package:provider/provider.dart';
 import '../../ahadeth_detials/ahadeth_details.dart';
 
 class Ahadeth extends StatefulWidget {
@@ -15,6 +16,7 @@ class Ahadeth extends StatefulWidget {
 }
 
 class _AhadethState extends State<Ahadeth> {
+  late ThemeProvider themeProvider;
   List<Hadeth> hadethList = [];
 
   @override
@@ -24,6 +26,7 @@ class _AhadethState extends State<Ahadeth> {
   }
   @override
   Widget build(BuildContext context) {
+    themeProvider = Provider.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -35,14 +38,17 @@ class _AhadethState extends State<Ahadeth> {
         SizedBox(
           height: 8,
         ),
-        Divider(height: 3, thickness: 3, color: AppColors.primaryColor,),
+        Divider(thickness: 3, color: themeProvider.vertDivider,),
         SizedBox(
           height: 6,
         ),
-        Expanded(child: Text("الاحاديث", style: AppStyle.titlesStyle,
+        Expanded(child: Text("الاحاديث", style: Theme
+            .of(context)
+            .textTheme
+            .bodyLarge,
           textAlign: TextAlign.center,)),
         SizedBox(height: 6,),
-        Divider(height: 3, thickness: 3, color: AppColors.primaryColor,),
+        Divider(thickness: 3, color: themeProvider.vertDivider,),
         SizedBox(height: 6,),
         Expanded(flex: 7, child: buildAhadethList()),
       ],
@@ -81,7 +87,10 @@ class _AhadethState extends State<Ahadeth> {
                       child: Text(
                         hadethList[index].title,
                         textAlign: TextAlign.center,
-                        style: AppStyle.titlesStyle,
+                        style: Theme
+                            .of(context)
+                            .textTheme
+                            .bodyLarge,
                       )
                   ),
                 ],

@@ -8,8 +8,39 @@ import 'package:islami_app/ui/utils/app_assets.dart';
 import 'package:islami_app/ui/widets/radio_item.dart';
 import '../../../utils/app_colors.dart';
 
-class AppRadio extends StatelessWidget {
+class AppRadio extends StatefulWidget {
   const AppRadio({super.key});
+
+  @override
+  State<AppRadio> createState() => _AppRadioState();
+}
+
+class _AppRadioState extends State<AppRadio> {
+  AudioPlayer audioPlayer = AudioPlayer();
+  List<Radios> radios = [];
+  int currentIndex = 0;
+
+  void playCurrentRadio() {
+    final currentRadio = radios[currentIndex ];
+    audioPlayer.play(UrlSource(currentRadio.url ?? ""));
+  }
+
+  void nextRadio() {
+    //radios.length-1
+    if (currentIndex < radios.length - 1) {
+      currentIndex++;
+      setState(() {});
+    }
+    playCurrentRadio();
+  }
+
+  void onPrevious() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      setState(() {});
+    }
+    playCurrentRadio();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,8 +71,12 @@ class AppRadio extends StatelessWidget {
                             .of(context)
                             .size
                             .width,
-                        child: RadioItem(radioItems: radios[index],
-                          audioPlayer: AudioPlayer(),),
+                        child: RadioItem(
+                          radioItems: radios[index],
+                          audioPlayer: AudioPlayer(),
+                          onNext: nextRadio,
+                          onPrevious: onPrevious,
+                        ),
                       ),),
               ),
             ],

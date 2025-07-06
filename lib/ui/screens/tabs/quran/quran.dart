@@ -1,16 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:islami_app/ui/providers/theme_provider.dart';
+import 'package:islami_app/ui/utils/extensions/build_context_extension.dart';
+import 'package:provider/provider.dart';
 import '../../../model/sura_details_args.dart';
 import '../../../utils/app_assets.dart';
-import '../../../utils/app_colors.dart';
-import '../../../utils/app_style.dart';
 import '../../../utils/constants.dart';
 import '../../sura_details/sura_details.dart';
 
-class Quran extends StatelessWidget {
+class Quran extends StatefulWidget {
   const Quran({super.key});
 
   @override
+  State<Quran> createState() => _QuranState();
+}
+
+class _QuranState extends State<Quran> {
+  late ThemeProvider themeProvider;
+  @override
   Widget build(BuildContext context) {
+    themeProvider = Provider.of(context);
     //I'm finished quran
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -22,33 +30,43 @@ class Quran extends StatelessWidget {
             alignment: Alignment.center,
             children: [
               Column(
-                children: [
-                  Divider(height: 3, thickness: 3,color: AppColors.primaryColor,),
-                  SizedBox(height: 8,),
+                children: [vider(),
+                  SiSizedBox(height: 8,),
                   Row(
-                    children: [
-                      Expanded(child: Text("Names",style: AppStyle.titlesStyle,textAlign: TextAlign.center,)),
-                      Expanded(child: Text("Verses", style: AppStyle.titlesStyle,textAlign: TextAlign.center,)),
-                    ],
+                    children: [anded(
+                        child: Text(
+                          context.locale.names,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          context.locale.verses,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ]],
                   ),
                   SizedBox(height: 5,),
-                  Divider(height: 3,thickness: 3,color: AppColors.primaryColor,),
+                  Divider(),
                   Expanded(child: buildSurasList()),
                 ],
               ),
-              VerticalDivider(thickness: 3,width: 3,color: AppColors.primaryColor,),
+              VerticalDivider(thickness: 3, color: themeProvider.vertDivider,),
             ],
           ),
         ),
       ],
     );
     }
-
-  }
+}
   Widget buildSurasList() =>  ListView.builder(
       itemCount: Constants.suraNames.length,
       itemBuilder: (context, index) => InkWell(
         onTap: (){
+
           Navigator.pushNamed(context, SuraDetails.routeName,
           arguments: SuraDetailsArgs(suraName: Constants.suraNames[index],
           fileName: "${index + 1}.txt"));
@@ -58,11 +76,17 @@ class Quran extends StatelessWidget {
           children: [
           Expanded(child: Text(Constants.suraNames[index],
             textAlign: TextAlign.center,
-            style: AppStyle.titlesStyle,),),
+            style: Theme
+                .of(context)
+                .textTheme
+                .bodyLarge,),),
 
           Expanded(child: Text(Constants.versesNumber[index].toString(),
             textAlign: TextAlign.center,
-            style: AppStyle.titlesStyle,)),
+            style: Theme
+                .of(context)
+                .textTheme
+                .bodyLarge,)),
         ],
             ),
       ),
