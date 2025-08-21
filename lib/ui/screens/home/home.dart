@@ -62,8 +62,6 @@ class _HomeState extends State<Home> {
           BottomNavigationBarItem(icon: Icon(Icons.settings),
               label: context.locale.settings),
         ],
-
-
       ),
     );
   }

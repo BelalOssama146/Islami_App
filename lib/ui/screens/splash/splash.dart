@@ -17,8 +17,10 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(seconds: 4),(){
-      Navigator.pushReplacementNamed(context, Home.routeName);
+    Future.delayed(
+        Duration(seconds: 4),
+            () {
+          Navigator.pushReplacementNamed(context, Home.routeName);
     });
   }
   @override

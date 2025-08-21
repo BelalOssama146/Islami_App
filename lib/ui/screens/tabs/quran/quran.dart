@@ -30,16 +30,16 @@ class _QuranState extends State<Quran> {
             alignment: Alignment.center,
             children: [
               Column(
-                children: [vider(),
-                  SiSizedBox(height: 8,),
+                children: [
+                  SizedBox(height: 8,),
                   Row(
-                    children: [anded(
-                        child: Text(
+                    children: [
+                      Text(
                           context.locale.names,
                           style: Theme.of(context).textTheme.bodyLarge,
                           textAlign: TextAlign.center,
                         ),
-                      ),
+
                       Expanded(
                         child: Text(
                           context.locale.verses,
@@ -47,7 +47,7 @@ class _QuranState extends State<Quran> {
                           textAlign: TextAlign.center,
                         ),
                       ),
-                    ]],
+                    ],
                   ),
                   SizedBox(height: 5,),
                   Divider(),
