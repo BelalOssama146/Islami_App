@@ -27,7 +27,7 @@ class _SettingsState extends State<Settings> {
         children: [
           Text(
             context.locale.language,
-            style: Theme.of(context).textTheme.bodyLarge,
+            style: Theme.of(context).textTheme.labelLarge,
           ),
           buildLanguageButton(),
           SizedBox(height: 20),
@@ -59,7 +59,7 @@ class _SettingsState extends State<Settings> {
   buildThemeSwitch() => Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      Text(context.locale.theme, style: Theme.of(context).textTheme.bodyLarge),
+      Text(context.locale.theme, style: Theme.of(context).textTheme.labelLarge),
       Switch(
         activeColor: AppColors.primaryColor,
         value: themeProvider.isDarkThemeEnabled,

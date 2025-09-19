@@ -34,17 +34,27 @@ class _QuranState extends State<Quran> {
                   SizedBox(height: 8,),
                   Row(
                     children: [
-                      Text(
+                      Expanded(
+                        child: Text(
                           context.locale.names,
-                          style: Theme.of(context).textTheme.bodyLarge,
+                          style: Theme
+                              .of(context)
+                              .textTheme
+                              .labelLarge,
                           textAlign: TextAlign.center,
+
                         ),
+                      ),
 
                       Expanded(
                         child: Text(
                           context.locale.verses,
-                          style: Theme.of(context).textTheme.bodyLarge,
-                          textAlign: TextAlign.center,
+                          style: Theme
+                              .of(context)
+                              .textTheme
+                              .labelLarge, textAlign: TextAlign.center,
+
+
                         ),
                       ),
                     ],

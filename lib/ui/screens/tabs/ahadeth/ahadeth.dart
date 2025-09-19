@@ -5,6 +5,7 @@ import 'package:islami_app/ui/providers/theme_provider.dart';
 import 'package:islami_app/ui/utils/app_assets.dart';
 import 'package:islami_app/ui/utils/app_colors.dart';
 import 'package:islami_app/ui/utils/constants.dart';
+import 'package:islami_app/ui/utils/extensions/build_context_extension.dart';
 import 'package:provider/provider.dart';
 import '../../ahadeth_detials/ahadeth_details.dart';
 
@@ -40,14 +41,13 @@ class _AhadethState extends State<Ahadeth> {
         ),
         Divider(thickness: 3, color: themeProvider.vertDivider,),
         SizedBox(
-          height: 6,
+          height: 20,
         ),
-        Expanded(child: Text("الاحاديث", style: Theme
+        Expanded(child: Text(context.locale.ahadeth, style: Theme
             .of(context)
             .textTheme
             .bodyLarge,
           textAlign: TextAlign.center,)),
-        SizedBox(height: 6,),
         Divider(thickness: 3, color: themeProvider.vertDivider,),
         SizedBox(height: 6,),
         Expanded(flex: 7, child: buildAhadethList()),

@@ -12,7 +12,10 @@ abstract class AppTheme {
       centerTitle: true,
       titleTextStyle: AppStyle.appBarStyle,
     ),
-    textTheme: TextTheme(bodyLarge: AppStyle.titlesStyle),
+    textTheme: TextTheme(
+      labelLarge: AppStyle.appBarStyle,
+      bodyLarge: AppStyle.titlesStyle,
+    ),
     colorScheme: ColorScheme(
       brightness: Brightness.light,
       primary: AppColors.primaryColor,
@@ -56,6 +59,10 @@ abstract class AppTheme {
       titleTextStyle: AppStyle.appBarStyle.copyWith(color: AppColors.white),
     ),
     textTheme: TextTheme(
+      labelLarge: AppStyle.appBarDarkStyle.copyWith(
+        color: AppColors.white,
+        fontWeight: FontWeight.w300,
+      ),
       bodyLarge: AppStyle.titlesStyle.copyWith(
         color: AppColors.white,
         fontWeight: FontWeight.w300,

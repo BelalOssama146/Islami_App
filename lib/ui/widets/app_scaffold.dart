@@ -30,7 +30,7 @@ class _AppScaffoldState extends State<AppScaffold> {
             title: Text(widget.appBarTitle ?? "", style: Theme
                 .of(context)
                 .textTheme
-                .bodyLarge,),
+                .labelLarge,),
             centerTitle: true,
           ),
         bottomNavigationBar: widget.bottomNavigationBar,

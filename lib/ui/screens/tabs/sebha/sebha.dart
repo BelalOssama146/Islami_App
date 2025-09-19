@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:islami_app/ui/providers/language_provider.dart';
 import 'package:islami_app/ui/providers/theme_provider.dart';
 import 'package:islami_app/ui/utils/app_style.dart';
+import 'package:islami_app/ui/utils/extensions/build_context_extension.dart';
 import 'package:provider/provider.dart';
 
 class Sebha extends StatefulWidget {
@@ -11,18 +13,20 @@ class Sebha extends StatefulWidget {
 }
 
 class _SebhaState extends State<Sebha> {
+  late LanguageProvider languageProvider;
   late ThemeProvider themeProvider;
   int counter = 0;
   double angle = 0;
   int index = 0;
-  List<String> azkar = [
-    "سبحان الله",
-    "الحمد لله",
-    "الله اكبر",
-    "لا اله الا الله"
+  late List<String> azkar = [
+    context.locale.sobhan,
+    context.locale.elhamd,
+    context.locale.akbar,
+    context.locale.allah
   ];
   @override
   Widget build(BuildContext context) {
+    languageProvider = Provider.of(context);
     themeProvider = Provider.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -48,7 +52,7 @@ class _SebhaState extends State<Sebha> {
 
         Padding(
           padding: const EdgeInsets.only(top: 27.0),
-          child: Text("عدد التسبيحات ",
+          child: Text(context.locale.glorfications,
               textAlign: TextAlign.center,
               style: Theme
                   .of(context)
@@ -62,7 +66,7 @@ class _SebhaState extends State<Sebha> {
             child: Container(
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: themeProvider.counterbackContainer,
+                  color: themeProvider.counterBackContainer,
                   borderRadius: BorderRadius.circular(30),),
               child: Text(("$counter"),
                   style: Theme
@@ -79,10 +83,10 @@ class _SebhaState extends State<Sebha> {
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30),
-                    color: themeProvider.azkarbackContainer),
+                    color: themeProvider.azkarBackContainer),
                 child: Text(azkar[index],
                     style: AppStyle.titlesStyle.copyWith(
-                        color: themeProvider.azkartitle))),
+                        color: themeProvider.azkarTitle))),
           ),
         ),
       ],

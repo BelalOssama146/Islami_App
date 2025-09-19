@@ -55,7 +55,7 @@ class ThemeProvider extends ChangeNotifier {
   Color get colorIcons =>
       isDarkThemeEnabled ? AppColors.yellow : AppColors.primaryColor;
 
-  Color get counterbackContainer =>
+  Color get counterBackContainer =>
       isDarkThemeEnabled ? AppColors.darkBlue : AppColors.primaryColor;
 
   TextStyle get appBarStyle =>
@@ -68,9 +68,9 @@ class ThemeProvider extends ChangeNotifier {
       ? AppStyle.titlesContentDarkStyle
       : AppStyle.titlesContentStyle;
 
-  Color get azkarbackContainer =>
+  Color get azkarBackContainer =>
       isDarkThemeEnabled ? AppColors.yellow : AppColors.primaryColor;
 
-  Color get azkartitle =>
+  Color get azkarTitle =>
       isDarkThemeEnabled ? AppColors.aceentColor : AppColors.white;
 }
